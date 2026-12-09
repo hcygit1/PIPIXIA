@@ -99,7 +99,15 @@
 | `feature-subagent.png` | 926×926 | 功能卡片：子 Agent 协作 | ✅ 可直接用 |
 | `feature-skill.png` | 926×926 | 功能卡片：Skill 离线进化 | ✅ 可直接用 |
 | `showcase-backdrop.png` | 1536×936 | 截图展示背景（纯净） | ✅ 可直接用 |
-| `screenshot-frame.png` | 1536×936 | 浏览器窗口外框模板 | ⚠️ 需替换为真实截图 |
+| `screenshot-frame.png` | 1536×936 | 浏览器窗口外框模板（合成素材的母版） | ✅ 内部使用 |
+| `shot-chat.png` | 1600×1000 | 界面截图：对话主界面（工具轨迹 + 思考链） | ✅ 真实截图 |
+| `shot-memory.png` | 1600×1000 | 界面截图：记忆看板 | ✅ 真实截图 |
+| `shot-approval.png` | 1600×1000 | 界面截图：写覆盖审批流 | ✅ 真实截图 |
+| `shot-subagent.png` | 1600×1000 | 界面截图：子 Agent 协作 | ✅ 真实截图 |
+| `shot-timeline.png` | 1600×1000 | 界面截图：运行时事件流 | ✅ 真实截图 |
+| `shot-skills.png` | 1600×1000 | 界面截图：技能管理 | ✅ 真实截图 |
+| `shot-tools.png` | 1600×1000 | 界面截图：工具面板 | ✅ 真实截图 |
+| `shot-config.png` | 1600×1000 | 界面截图：配置中心 | ✅ 真实截图 |
 | `icons/*.svg` | 24×24 | 10 枚线性图标 | ✅ 可直接用 |
 
 ### 图标清单
@@ -202,11 +210,23 @@ top, large clean empty center, cinematic, no characters, no objects
 
 ---
 
-## 七、待确认事项
+## 七、截图采集与合成方法
+
+所有界面截图均为真实运行画面，采集与合成流程如下，便于后续更新：
+
+1. **启动服务**：后端 `cd backend && python3 cli.py serve --port 8002`；前端 `cd frontend && npm run dev`（注意：如 WorkBuddy 沙箱拦截 Next.js 清理 `.next/dev/trace`，需脱离沙箱启动前端）。
+2. **截屏**：Playwright（`channel: 'chrome'`）+ `deviceScaleFactor: 2`，视口 1600×950；`waitUntil: 'load'`（不要用 `networkidle`，SSE 长连接永远不会空闲）。
+3. **触发各界面**：记忆看板/技能/工具/配置中心点击左侧 Rail 图标；审批弹窗需要"覆盖已有文件"（`writeApproval: on_overwrite` 时必然触发，exec 命令在 `security: full` 下不会触发）；子 Agent 用一句话引导 spawn；事件时间线在 Inspector 的"心跳"标签页底部。
+4. **合成**：深空背景 `showcase-backdrop.png` 上叠加浏览器外框（红黄绿按钮 + 地址栏）或悬浮卡片，内容圆角 + 高斯阴影，底部品牌色说明文字（`#CD C0EC`）。
+5. **敏感信息**：截图前确认画面中不出现 API Key、绝对路径中的用户名等敏感内容。
+
+---
+
+## 八、待确认事项
 
 | 事项 | 当前处理 | 说明 |
 |---|---|---|
-| 真实界面截图 | 使用外框模板占位 | 项目内无任何截图文件，需实际运行后截取 |
+| 真实界面截图 | 已完成采集 | 对话/记忆/审批/子Agent/事件流/技能/工具/配置 共 8 张，均来自真实运行画面 |
 | README 徽章中的框架版本 | 使用通用色徽章 | 未写具体版本号，避免与 `package.json` / `requirements.txt` 漂移 |
 | 事件类型数量 | 改为"由 `Events` 工厂类统一构建" | 原 README 写"23 种"，实测工厂方法为 24 个，故不再写死数字 |
 | 记忆召回预算 | 改为"在总字符预算内" | 原 `README.en.md` 写 40,000 字符，实际 `config.py` 默认 `budget_chars: 20000` |

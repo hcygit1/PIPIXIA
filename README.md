@@ -117,18 +117,6 @@ Task 瀑布展开把"先找哪段历史任务"和"任务中哪些证据最相关
   <img src="images/PIPIXIA_task_waterfall.svg" alt="Task-first 瀑布展开" width="900">
 </div>
 
-```mermaid
-flowchart LR
-    Q[用户当前问题] --> T[Task 级召回\nFTS5 + sqlite-vec]
-    T --> F{命中相关 Task?}
-    F -- 是 --> E[展开 Task 下属 Chunks]
-    F -- 否 --> O[补充 orphan Chunks]
-    E --> M[合并 Task Chunks 与 orphan Chunks]
-    O --> M
-    M --> D[去重与全局排序]
-    D --> R[分数过滤 + 字符预算裁剪]
-    R --> I[注入当前 Agent 上下文]
-```
 
 ### Skill 离线进化
 
@@ -138,26 +126,6 @@ Skill 不在用户任务完成时直接修改生产文件。线上运行只加�
   <img src="images/PIPIXIA_skill_evolution.svg" alt="Skill 离线进化" width="900">
 </div>
 
-```mermaid
-flowchart TD
-    S[固定任务族与评估集] --> G[离线生成 candidate]
-    G --> A[保存 candidate\n与父版本、来源、原因]
-    A --> Q{静态质量检查}
-    Q -- 失败 --> X[rejected\n保留失败报告]
-    Q -- 通过 --> V[三版本并行评估]
-    V --> V1[without_skill\n不加载 Skill]
-    V --> V2[active_skill\n当前线上版本]
-    V --> V3[candidate_skill\n待评估版本]
-    V1 --> P[官方 verifier 与指标汇总]
-    V2 --> P
-    V3 --> P
-    P --> B{发布门禁}
-    B -- 失败 --> X
-    B -- 通过 --> H[人工审核]
-    H -- 拒绝 --> X
-    H -- 批准 --> U[更新 active 指针]
-    U --> L[保留历史版本\n支持人工回滚]
-```
 
 第一期离线命令示例：
 
@@ -214,19 +182,72 @@ python -m evaluation.skill_evolution_runner publish ...
 
 ## 界面预览
 
-> **说明**：以下为展示外框模板，尚未替换为真实界面截图。替换方式见下方说明。
+以下截图来自实际运行的 PIPIXIA 实例（真实界面，未做任何修饰）。
 
 <div align="center">
-  <img src="images/brand/screenshot-frame.png" alt="界面预览外框模板" width="100%">
+  <img src="images/brand/shot-chat.png" alt="对话主界面" width="100%">
+  <p><sub>对话主界面 —— 工具调用轨迹与思考链，回复以结构化表格呈现</sub></p>
 </div>
 
-**替换真实截图的步骤**：
+<table>
+<tr>
+<td width="50%" valign="top">
+<div align="center">
+  <img src="images/brand/shot-memory.png" alt="记忆看板" width="100%">
+  <p><sub>记忆看板 —— 记忆片段、任务与状态分布</sub></p>
+</div>
+</td>
+<td width="50%" valign="top">
+<div align="center">
+  <img src="images/brand/shot-approval.png" alt="审批流" width="100%">
+  <p><sub>审批流 —— 写覆盖等危险操作需人工确认</sub></p>
+</div>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<div align="center">
+  <img src="images/brand/shot-subagent.png" alt="子 Agent 协作" width="100%">
+  <p><sub>子 Agent 协作 —— 独立会话、结果投递与耗时统计</sub></p>
+</div>
+</td>
+<td width="50%" valign="top">
+<div align="center">
+  <img src="images/brand/shot-timeline.png" alt="运行时事件" width="100%">
+  <p><sub>运行时事件 —— SSE 实时事件流与心跳巡检</sub></p>
+</div>
+</td>
+</tr>
+</table>
 
-1. 启动服务后打开 <http://localhost:3000>
-2. 截取所需界面（推荐 1280 × 800，2x 导出 PNG）
-3. 将截图放入 `images/brand/`，并把本节图片路径改为对应文件
-
-建议覆盖的界面：对话主界面（含 ThoughtChain 思考链）· Inspector 事件时间线 · 记忆面板 · Skill 进化工作台 · 审批弹窗
+<table>
+<tr>
+<td width="25%" valign="top">
+<div align="center">
+  <img src="images/brand/shot-skills.png" alt="技能管理" width="100%">
+  <p><sub>技能管理</sub></p>
+</div>
+</td>
+<td width="25%" valign="top">
+<div align="center">
+  <img src="images/brand/shot-tools.png" alt="工具面板" width="100%">
+  <p><sub>工具面板</sub></p>
+</div>
+</td>
+<td width="25%" valign="top">
+<div align="center">
+  <img src="images/brand/shot-config.png" alt="配置中心" width="100%">
+  <p><sub>配置中心</sub></p>
+</div>
+</td>
+<td width="25%" valign="top">
+<div align="center">
+  <img src="images/brand/hero-cover.png" alt="品牌主视觉" width="100%">
+  <p><sub>品牌视觉</sub></p>
+</div>
+</td>
+</tr>
+</table>
 
 ---
 
