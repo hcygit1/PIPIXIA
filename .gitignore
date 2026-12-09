@@ -68,6 +68,9 @@ frontend/playwright-report/
 .DS_Store
 Thumbs.db
 
+# WorkBuddy local agent data
+.workbuddy/
+
 # Logs
 *.log
 npm-debug.log*

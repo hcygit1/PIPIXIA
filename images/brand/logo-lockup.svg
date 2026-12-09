@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" width="420" height="120" role="img" aria-label="PIPIXIA">
+  <defs>
+    <linearGradient id="ppx-g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7EB6"/>
+      <stop offset="55%" stop-color="#C86BFA"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="ppx-w" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7EB6"/>
+      <stop offset="50%" stop-color="#D97BF5"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+
+  <g>
+    <path d="M47 29C42 19 33 13 23 14" fill="none" stroke="url(#ppx-g)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M73 29C78 19 87 13 97 14" fill="none" stroke="url(#ppx-g)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M36 70c-14-2-26 8-26 22 0 10 8 17 17 15-5-4-6-11-3-16 3-5 8-7 14-7Z" fill="url(#ppx-g)"/>
+    <path d="M84 70c14-2 26 8 26 22 0 10-8 17-17 15 5-4 6-11 3-16-3-5-8-7-14-7Z" fill="url(#ppx-g)"/>
+    <path d="M60 23c17 0 29 11 29 26s-12 26-29 26-29-11-29-26 12-26 29-26Z" fill="url(#ppx-g)"/>
+    <circle cx="48" cy="47" r="7" fill="#0B0714"/>
+    <circle cx="72" cy="47" r="7" fill="#0B0714"/>
+    <circle cx="50.4" cy="44.6" r="2.4" fill="#FFFFFF"/>
+    <circle cx="74.4" cy="44.6" r="2.4" fill="#FFFFFF"/>
+    <path d="M40 79h40l-4 11H44l-4-11Z" fill="url(#ppx-g)"/>
+    <path d="M46 94h28l-4 10H50l-4-10Z" fill="url(#ppx-g)" opacity="0.88"/>
+    <path d="M52 108h16l-3 8h-10l-3-8Z" fill="url(#ppx-g)" opacity="0.72"/>
+  </g>
+
+  <text x="132" y="78" font-family="'SF Pro Display','Inter','Helvetica Neue',Arial,sans-serif"
+        font-size="52" font-weight="800" letter-spacing="4" fill="url(#ppx-w)">PIPIXIA</text>
+</svg>
