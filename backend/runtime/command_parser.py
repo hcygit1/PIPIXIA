@@ -267,7 +267,7 @@ async def _cmd_context(
     dependencies: CommandExecutionDependencies,
 ) -> dict[str, Any]:
     from infra.token_counter import count_messages_tokens
-    from runtime.context_budget import resolve_budget
+    from infra.context_budget import resolve_budget
 
     budget = resolve_budget(agent_id)
 

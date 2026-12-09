@@ -196,7 +196,7 @@ class MemRecall:
         self.chunks_per_task: int = recall.get("chunks_per_task", 5)
         self.max_orphan_chunks: int = recall.get("max_orphan_chunks", 5)
         self.final_chunk_top_k: int = recall.get("final_chunk_top_k", 5)
-        from runtime.context_budget import resolve_budget
+        from infra.context_budget import resolve_budget
         self.budget_chars: int = recall.get(
             "budget_chars",
             resolve_budget(agent_id).memory_injection_chars,

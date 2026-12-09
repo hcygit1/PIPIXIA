@@ -944,7 +944,7 @@ class TurnExecutorTests(unittest.IsolatedAsyncioTestCase):
                 "runtime.agent.session_manager.save_message"
             ),
             patch(
-                "runtime.context_budget.resolve_budget",
+                "infra.context_budget.resolve_budget",
                 return_value=SimpleNamespace(
                     active_tokens=1000
                 ),

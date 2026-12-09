@@ -17,7 +17,7 @@ from sandbox.fs_policy import (
 )
 from sandbox.undo_stack import undo_stack
 from tools.error_utils import format_tool_error
-from runtime.source_sink_guard import wrap_untrusted_content
+from infra.source_sink_guard import wrap_untrusted_content
 from sandbox.exec_approval import needs_dangerous_tool_approval
 from sandbox.tool_approval_gate import run_tool_with_approval_gate
 

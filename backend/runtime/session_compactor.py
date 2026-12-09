@@ -15,7 +15,7 @@ from llm.model_selection import (
     resolve_agent_model,
 )
 from llm.retry import retry_async
-from runtime.context_budget import resolve_budget
+from infra.context_budget import resolve_budget
 
 
 logger = logging.getLogger(__name__)

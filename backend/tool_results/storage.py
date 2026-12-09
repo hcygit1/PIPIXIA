@@ -7,7 +7,7 @@ from pathlib import Path
 
 from tool_results.constants import PREVIEW_SIZE_CHARS, TOOL_RESULTS_SUBDIR
 from tool_results.models import PersistedToolResult, PersistToolResultError, PersistOutcome
-from runtime.source_sink_guard import wrap_untrusted_content
+from infra.source_sink_guard import wrap_untrusted_content
 
 logger = logging.getLogger(__name__)
 

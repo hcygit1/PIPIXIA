@@ -11,7 +11,7 @@ from typing import Any, AsyncGenerator, Awaitable, Callable
 from infra.event_bus import Events
 from llm.model_selection import ModelCandidateError
 from llm.models_config import ModelRef
-from runtime.source_sink_guard import is_untrusted_source_tool
+from infra.source_sink_guard import is_untrusted_source_tool
 from runtime.text_tool_call_fallback import TextToolCallFallbackProcessor
 from runtime.tool_call_parser import (
     parse_text_tool_calls,

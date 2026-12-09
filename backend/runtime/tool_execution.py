@@ -6,7 +6,7 @@ from typing import Any
 
 from langchain_core.tools import BaseTool
 
-from runtime.security_context import runtime_security_context
+from infra.security_context import runtime_security_context
 
 APPROVAL_SENSITIVE_TOOLS = frozenset(
     {

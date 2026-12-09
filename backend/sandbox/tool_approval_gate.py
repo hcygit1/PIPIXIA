@@ -5,8 +5,8 @@ from collections.abc import Awaitable, Callable
 from config import get_exec_approval_config
 from infra.approval_store import approval_store
 from infra.event_bus import Events, event_bus
-from runtime.security_context import get_runtime_security_context
-from runtime.source_sink_guard import evaluate_source_to_sink
+from infra.security_context import get_runtime_security_context
+from infra.source_sink_guard import evaluate_source_to_sink
 
 
 async def run_tool_with_approval_gate(

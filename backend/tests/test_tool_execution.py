@@ -17,7 +17,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from runtime.security_context import get_runtime_security_context
+from infra.security_context import get_runtime_security_context
 from runtime.agent import AgentManager
 from runtime.tool_execution import invoke_tool_async
 from tool_results.storage import PERSISTED_OUTPUT_OPEN
@@ -204,7 +204,7 @@ class ToolExecutionTests(unittest.IsolatedAsyncioTestCase):
             patch("runtime.agent.audit_logger", audit),
             patch("runtime.agent.session_manager.save_message"),
             patch(
-                "runtime.context_budget.resolve_budget",
+                "infra.context_budget.resolve_budget",
                 return_value=SimpleNamespace(active_tokens=10000),
             ),
             patch("runtime.agent.count_tokens", return_value=0),

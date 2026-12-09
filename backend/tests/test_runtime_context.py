@@ -24,8 +24,8 @@ from infra import token_counter as _token_counter
 from infra.token_counter import detect_compaction_level
 from runtime.agent import AgentManager
 from runtime.prompt_builder import PromptParams, prompt_builder
-from runtime.security_context import runtime_security_context
-from runtime.source_sink_guard import (
+from infra.security_context import runtime_security_context
+from infra.source_sink_guard import (
     UNTRUSTED_CONTENT_OPEN,
     evaluate_source_to_sink,
 )

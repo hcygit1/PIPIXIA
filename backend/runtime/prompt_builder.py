@@ -19,8 +19,8 @@ from config import (
     resolve_agent_dir,
     resolve_agent_workspace,
 )
-from runtime.context_budget import resolve_budget
-from runtime.source_sink_guard import build_trust_boundary_policy
+from infra.context_budget import resolve_budget
+from infra.source_sink_guard import build_trust_boundary_policy
 
 
 # ---------------------------------------------------------------------------

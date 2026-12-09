@@ -66,7 +66,7 @@ class AgentManagerEnvironmentCompatibilityMixin:
 
     @staticmethod
     def _resolve_context_budget(agent_id: str) -> Any:
-        from runtime.context_budget import resolve_budget
+        from infra.context_budget import resolve_budget
 
         return resolve_budget(agent_id)
 

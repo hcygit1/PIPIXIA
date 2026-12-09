@@ -8,11 +8,11 @@ from typing import Any, AsyncGenerator, Callable
 
 from infra.event_bus import Events
 from llm.model_selection import ModelCandidateError
-from runtime.security_context import (
+from infra.security_context import (
     mark_recent_untrusted_content,
     runtime_security_context,
 )
-from runtime.source_sink_guard import is_untrusted_source_tool
+from infra.source_sink_guard import is_untrusted_source_tool
 
 
 class TerminalTurnError(RuntimeError):
@@ -92,7 +92,7 @@ class TurnEventStreamProcessor:
 
     @staticmethod
     def _contains_untrusted_marker(content: str) -> bool:
-        from runtime.source_sink_guard import contains_untrusted_marker
+        from infra.source_sink_guard import contains_untrusted_marker
 
         return contains_untrusted_marker(content)
 

@@ -6,7 +6,7 @@ import logging
 
 from langchain_core.tools import BaseTool
 from pydantic import BaseModel, Field
-from runtime.source_sink_guard import wrap_untrusted_content
+from infra.source_sink_guard import wrap_untrusted_content
 
 logger = logging.getLogger(__name__)
 
