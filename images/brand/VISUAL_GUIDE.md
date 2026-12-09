@@ -94,10 +94,6 @@
 | `mascot-3d.png` | 1024×1024 | 3D 玻璃拟态吉祥物，透明底 | ✅ 可直接用 |
 | `logo-mark.svg` | 120×120 | 扁平标识（吉祥物正面简化版） | ✅ 可直接用 |
 | `logo-lockup.svg` | 420×120 | 标识 + 字标组合 | ✅ 可直接用 |
-| `feature-memory.png` | 926×926 | 功能卡片：长期记忆 | ✅ 可直接用 |
-| `feature-context.png` | 926×926 | 功能卡片：上下文管理 | ✅ 可直接用 |
-| `feature-subagent.png` | 926×926 | 功能卡片：子 Agent 协作 | ✅ 可直接用 |
-| `feature-skill.png` | 926×926 | 功能卡片：Skill 离线进化 | ✅ 可直接用 |
 | `showcase-backdrop.png` | 1536×936 | 截图展示背景（纯净） | ✅ 可直接用 |
 | `screenshot-frame.png` | 1536×936 | 浏览器窗口外框模板（合成素材的母版） | ✅ 内部使用 |
 | `shot-chat.png` | 1600×1000 | 界面截图：对话主界面（工具轨迹 + 思考链） | ✅ 真实截图 |
@@ -232,3 +228,6 @@ top, large clean empty center, cinematic, no characters, no objects
 | 记忆召回预算 | 改为"在总字符预算内" | 原 `README.en.md` 写 40,000 字符，实际 `config.py` 默认 `budget_chars: 20000` |
 | Skill 自动生成开关 | 改为 `auto_install` 默认关闭 | 原 README 写 `auto_evaluate`，代码中不存在该键；实际为 `mem.skill_evolution.auto_install: False` |
 | 单文件字符上限 | 已删除该表述 | 原 README 写"单个文件限制 20,000 字符"，未在代码中定位到对应实现 |
+
+> 2026-12-09 v2：4 张 feature-*.png 装饰卡已从 README 与仓库移除（功能展示改为真实截图驱动）；
+> 6 张 PIPIXIA_*.svg 已按代码真实调用链重绘（全箭头正交连线），生成器见 /tmp/ppx_v2.py 思路。

@@ -8,7 +8,7 @@
 
 **本地优先的 AI Agent 系统**
 
-记忆 · 上下文 · 多 Agent 协作
+记忆 · 上下文 · 多 Agent 协作 · Skill 离线进化
 
 <p>
   <img src="https://img.shields.io/badge/Python-≥3.11-3776AB?logo=python&logoColor=white" alt="Python">
@@ -23,7 +23,7 @@
   <a href="README.en.md">English</a> ·
   <a href="README.zh-CN.md">中文简洁版</a> ·
   <a href="#快速开始">快速开始</a> ·
-  <a href="#核心设计">核心设计</a>
+  <a href="#skill-离线进化">Skill 离线进化</a>
 </p>
 
 </div>
@@ -41,7 +41,7 @@
 | **记得住** | 写入-索引-召回三阶段记忆，FTS5 全文 + sqlite-vec 向量双索引，Task-first 瀑布式召回 |
 | **撑不爆** | 单一 `ContextBudget` 统管全部预算，三级压缩确保永不超出上下文窗口 |
 | **管得住** | 路径与执行策略沙箱，危险操作走审批流，工具调用全链路可审计 |
-| **不越界** | Skill 进化全程离线，线上只读 active 版本，发布必须过门禁 + 人工确认 |
+| **会进化** | Skill 进化全程离线：成功轨迹 → 蒸馏 → 三版本对照评估 → 门禁 → 人工确认发布，线上只读 active |
 | **可协作** | 子 Agent 独立会话 + 显式状态机，结果投递失败可重试、可降级、可恢复 |
 | **本地优先** | SQLite 单文件存储，无需向量数据库，无需额外基础设施 |
 
@@ -49,40 +49,144 @@
 
 ## 功能展示
 
+以下截图全部来自实际运行的 PIPIXIA 实例，未做任何修饰——每个界面都对应一条真实的系统能力。
+
+<div align="center">
+  <img src="images/brand/shot-chat.png" alt="对话主界面" width="100%">
+  <p><sub><b>对话与工具编排</b> —— LangGraph ReAct 循环驱动的对话主界面：工具调用轨迹、思考链、结构化回复，全程经 SSE 实时事件流推送</sub></p>
+</div>
+
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="images/brand/feature-memory.png" alt="长期记忆系统" width="380">
-<h3 align="center">长期记忆</h3>
-<p align="center">写入 · 索引 · 召回三阶段架构<br>全文与向量双路检索，跨会话持久化</p>
+<div align="center">
+  <img src="images/brand/shot-memory.png" alt="记忆看板" width="100%">
+  <p><sub><b>记忆看板</b> —— 写入-索引-召回三阶段的可视化入口：记忆 chunk、Task 分组与状态分布实时可查</sub></p>
+</div>
 </td>
 <td width="50%" valign="top">
-<img src="images/brand/feature-context.png" alt="上下文管理" width="380">
-<h3 align="center">上下文管理</h3>
-<p align="center">200K 窗口按比率精确切分<br>JIT 裁剪 → 滑动摘要 → 强制压缩</p>
+<div align="center">
+  <img src="images/brand/shot-subagent.png" alt="子 Agent 协作" width="100%">
+  <p><sub><b>子 Agent 协作</b> —— 独立会话、运行状态机与结果投递状态机，耗时统计与失败重试一目了然</sub></p>
+</div>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="images/brand/feature-subagent.png" alt="子 Agent 协作" width="380">
-<h3 align="center">子 Agent 协作</h3>
-<p align="center">独立会话与工具集<br>显式状态机，结果投递可重试可恢复</p>
+<div align="center">
+  <img src="images/brand/shot-approval.png" alt="审批流" width="100%">
+  <p><sub><b>沙箱审批流</b> —— 写覆盖等危险操作必须人工确认，配套路径/执行策略与撤销栈</sub></p>
+</div>
 </td>
 <td width="50%" valign="top">
-<img src="images/brand/feature-skill.png" alt="Skill 离线进化" width="380">
-<h3 align="center">Skill 离线进化</h3>
-<p align="center">线上只读 active 版本<br>三版本对照评估 + 发布门禁 + 人工审核</p>
+<div align="center">
+  <img src="images/brand/shot-timeline.png" alt="运行时事件" width="100%">
+  <p><sub><b>运行时事件</b> —— 标准化 Events 工厂产出的 SSE 事件流：turn 生命周期、心跳巡检、队列调度全程可观测</sub></p>
+</div>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<div align="center">
+  <img src="images/brand/shot-skills.png" alt="技能管理" width="100%">
+  <p><sub><b>技能管理</b> —— 线上 Skill 清单与版本（见下节「Skill 离线进化」）</sub></p>
+</div>
+</td>
+<td width="33%" valign="top">
+<div align="center">
+  <img src="images/brand/shot-tools.png" alt="工具面板" width="100%">
+  <p><sub><b>工具面板</b> —— 文件 / 命令 / 网络 / 记忆 / 子 Agent 全量工具注册表</sub></p>
+</div>
+</td>
+<td width="33%" valign="top">
+<div align="center">
+  <img src="images/brand/shot-config.png" alt="配置中心" width="100%">
+  <p><sub><b>配置中心</b> —— Provider、模型与 Agent 配置的 Web 化管理</sub></p>
+</div>
 </td>
 </tr>
 </table>
 
 ---
 
+## Skill 离线进化
+
+**这是 PIPIXIA 最核心的设计。** Skill 不在用户任务执行时被动态修改——线上运行只加载当前 active 版本，Skill 的生成、升级与发布全部由离线流程完成，且每一步都有确定性规则约束。
+
+### 运行与进化完全隔离
+
+```
+线上（只读）                          离线（唯一进化入口）
+data/skills/<id>/SKILL.md    ←隔离→   data/evaluation/skilllearnbench/
+     ↑ 只读 + watcher 热加载                candidates/ · 评估数据 · 门禁报告
+```
+
+- **线上零写入**：`skills_scanner` 只读扫描 active 目录，`auto_install` 默认关闭，线上 Agent 任务永远不会触发 Skill 生成或升级
+- **物理隔离**：所有 candidate 存放在 `SkillVersionStore` 管理的独立目录，与线上扫描路径完全不重叠
+- **热加载安全**：发布确认后 `active_version` 指针才更新，`skills_watcher` 检测到变更后热加载，无需重启
+
+<div align="center">
+  <img src="images/PIPIXIA_skill_evolution.svg" alt="Skill 离线进化" width="900">
+</div>
+
+### 三版本对照评估
+
+每个 candidate 都要与两个参照版本在固定任务集上回放对比——**不赢不发**：
+
+| 变体 | 含义 |
+|---|---|
+| `without_skill` | 基线：完全不加载 Skill |
+| `active_skill` | 当前线上版本（存在时参与对照） |
+| `candidate_skill` | 待评估的候选版本 |
+
+评估指标包括通过率、平均 token 消耗、工具调用次数、执行时长与外部失败数。
+
+### 发布门禁（`evaluate_release_gate` 确定性规则）
+
+| 检查项 | 结果 |
+|---|---|
+| 静态检查不通过（frontmatter / name / description / 内容长度） | `rejected` |
+| candidate 通过率 ≤ `without_skill` 基线 | `rejected` |
+| candidate 通过率 < 当前 `active_skill`（回退） | `rejected` |
+| 回归用例尚未运行 | `pending_regression` |
+| 回归用例失败 | `rejected` |
+| token 成本超过参照版本 ×1.5 | `rejected` |
+| 任一运行出现外部失败 | `external_failure` |
+| 缺少必要评估指标 | `needs_eval_fix` |
+| **全部通过** | **`accepted` → 等待人工确认发布** |
+
+没有任何一条规则依赖 LLM 的主观判断——门禁是纯确定性代码（`evaluation/skill_release_gate.py`），被拒绝的 candidate 永远不会出现在线上目录中。
+
+### 离线命令示例
+
+```bash
+# 从成功轨迹蒸馏离线 candidate
+python -m evaluation.skilllearnbench_runner distill \
+  --manifest data/evaluation/skilllearnbench/manifest.json \
+  --family organize-messy-files \
+  --trajectory <successful-trajectory.jsonl> \
+  --skill-out data/evaluation/skilllearnbench/skills \
+  --json-out data/evaluation/skilllearnbench/distill.json \
+  --candidate
+
+# 三版本对照评估 → 门禁 → 人工发布
+python -m evaluation.skilllearnbench_runner evaluate ...
+python -m evaluation.skill_evolution_runner gate ...
+python -m evaluation.skill_evolution_runner publish ...
+```
+
+---
+
 ## 架构总览
 
 <div align="center">
-  <img src="images/PIPIXIA_arch.svg" alt="PIPIXIA 架构" width="800">
+  <img src="images/PIPIXIA_arch.svg" alt="PIPIXIA 架构" width="880">
 </div>
+
+一条用户消息的完整旅程：`/api/chat/submit` 入队 → `SessionDispatcher` 优先级 + aging 串行消费 → `TurnExecutor`（LangGraph ReAct）→ 工具经沙箱审批执行 → 事件经 SSE 回传 → `MemWorker` 异步入库。
 
 | 层 | 技术 |
 |---|---|
@@ -99,14 +203,14 @@
 
 PIPIXIA 的记忆系统采用 **写入-索引-召回** 三阶段架构，实现对话知识的持久化积累和精准检索。
 
-**写入阶段**：每轮对话结束后，`MemWorker` 异步处理消息入库。通过 LLM 对原始对话生成 120 字符以内的结构化摘要，同时进行 SHA-256 哈希去重，避免重复写入。摘要和去重判断使用小模型（如 qwen-plus）执行，保证高频低成本。
+**写入阶段**：每轮对话结束后，`MemWorker` 异步处理消息入库。通过 LLM 对原始对话生成 120 字符以内的结构化摘要，同时进行 SHA-256 哈希去重 + sqlite-vec ANN 候选 + LLM 语义判重的双重去重，避免重复写入。摘要和去重判断使用小模型执行，保证高频低成本。
 
 **索引阶段**：入库的记忆 chunk 同时建立两套索引 —— SQLite FTS5 全文索引用于关键词精确匹配，sqlite-vec 向量索引用于语义相似度检索。双索引互补，覆盖"用户说过什么"和"用户意图是什么"两种检索场景。
 
 **召回阶段**：`MemRecall` 引擎采用 **Task-first 瀑布展开**：先用 FTS5 + 向量索引定位相关 Task，再展开命中 Task 下的全部候选 Chunk，最后将 Task Chunk 与 orphan Chunk 合并去重、全局排序和预算裁剪。Task 元数据只负责定位，不占用最终 Chunk 召回槽位；在总字符预算内尽可能保留最相关的证据，随后注入当前对话系统提示词。
 
 <div align="center">
-  <img src="images/PIPIXIA_memory_mechanism.svg" alt="记忆机制" width="700">
+  <img src="images/PIPIXIA_memory_mechanism.svg" alt="记忆机制" width="880">
 </div>
 
 ### Task-first 瀑布展开
@@ -114,38 +218,8 @@ PIPIXIA 的记忆系统采用 **写入-索引-召回** 三阶段架构，实现�
 Task 瀑布展开把"先找哪段历史任务"和"任务中哪些证据最相关"拆成两个阶段，降低长对话检索噪声，并让最终上下文直接由 Chunk 证据组成。
 
 <div align="center">
-  <img src="images/PIPIXIA_task_waterfall.svg" alt="Task-first 瀑布展开" width="900">
+  <img src="images/PIPIXIA_task_waterfall.svg" alt="Task-first 瀑布展开" width="880">
 </div>
-
-
-### Skill 离线进化
-
-Skill 不在用户任务完成时直接修改生产文件。线上运行只加载当前 active Skill 并完成任务；Skill 的创建、升级和发布由离线流程完成。每个 candidate 都必须经过静态检查、`without / active / candidate` 三版本对照、业务 verifier、validation / regression 和成本门禁，人工确认后才能成为 active。
-
-<div align="center">
-  <img src="images/PIPIXIA_skill_evolution.svg" alt="Skill 离线进化" width="900">
-</div>
-
-
-第一期离线命令示例：
-
-```bash
-# 生成离线 candidate
-python -m evaluation.skilllearnbench_runner distill \
-  --manifest data/evaluation/skilllearnbench/manifest.json \
-  --family organize-messy-files \
-  --trajectory <successful-trajectory.jsonl> \
-  --skill-out data/evaluation/skilllearnbench/skills \
-  --json-out data/evaluation/skilllearnbench/distill.json \
-  --candidate
-
-# 对 candidate 执行三版本评估，再运行门禁和人工发布
-python -m evaluation.skilllearnbench_runner evaluate ...
-python -m evaluation.skill_evolution_runner gate ...
-python -m evaluation.skill_evolution_runner publish ...
-```
-
-线上任务不会触发 Skill 自动生成或升级；`auto_install` 默认关闭，离线 runner 是第一期唯一的 Skill 进化入口。
 
 ### 上下文管理
 
@@ -167,87 +241,16 @@ python -m evaluation.skill_evolution_runner publish ...
 结果投递采用独立的投递状态机（`pending → queued → delivering → delivered`），支持超时重试和降级写入。所有事件通过 **标准化事件总线** 发送，由 `Events` 工厂类统一构建，消除裸 dict 拼写风险。
 
 <div align="center">
-  <img src="images/PIPIXIA_subagent_mechanism.svg" alt="子 Agent 机制" width="700">
+  <img src="images/PIPIXIA_subagent_mechanism.svg" alt="子 Agent 机制" width="820">
 </div>
 
 ### 中断与排队
 
-<div align="center">
-  <img src="images/PIPIXIA_interrupt_queue_mechanism.svg" alt="中断与排队机制" width="700">
-</div>
-
-同一会话只允许一个活跃用户 turn；系统类工作项（announce / heartbeat / cron）进入统一 dispatcher 队列，按优先级和 aging 串行执行。用户点击 stop 时调用 abort 取消当前 run，尽量保存 partial 结果并返回终态。
-
----
-
-## 界面预览
-
-以下截图来自实际运行的 PIPIXIA 实例（真实界面，未做任何修饰）。
+同一会话只允许一个活跃用户 turn；系统类工作项（announce / heartbeat / cron）与用户消息共用同一条 dispatcher 队列，按优先级和 aging 串行执行。用户点击 stop 时调用 abort 取消当前 run，尽量保存 partial 结果并返回终态。
 
 <div align="center">
-  <img src="images/brand/shot-chat.png" alt="对话主界面" width="100%">
-  <p><sub>对话主界面 —— 工具调用轨迹与思考链，回复以结构化表格呈现</sub></p>
+  <img src="images/PIPIXIA_interrupt_queue_mechanism.svg" alt="中断与排队机制" width="820">
 </div>
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<div align="center">
-  <img src="images/brand/shot-memory.png" alt="记忆看板" width="100%">
-  <p><sub>记忆看板 —— 记忆片段、任务与状态分布</sub></p>
-</div>
-</td>
-<td width="50%" valign="top">
-<div align="center">
-  <img src="images/brand/shot-approval.png" alt="审批流" width="100%">
-  <p><sub>审批流 —— 写覆盖等危险操作需人工确认</sub></p>
-</div>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<div align="center">
-  <img src="images/brand/shot-subagent.png" alt="子 Agent 协作" width="100%">
-  <p><sub>子 Agent 协作 —— 独立会话、结果投递与耗时统计</sub></p>
-</div>
-</td>
-<td width="50%" valign="top">
-<div align="center">
-  <img src="images/brand/shot-timeline.png" alt="运行时事件" width="100%">
-  <p><sub>运行时事件 —— SSE 实时事件流与心跳巡检</sub></p>
-</div>
-</td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td width="25%" valign="top">
-<div align="center">
-  <img src="images/brand/shot-skills.png" alt="技能管理" width="100%">
-  <p><sub>技能管理</sub></p>
-</div>
-</td>
-<td width="25%" valign="top">
-<div align="center">
-  <img src="images/brand/shot-tools.png" alt="工具面板" width="100%">
-  <p><sub>工具面板</sub></p>
-</div>
-</td>
-<td width="25%" valign="top">
-<div align="center">
-  <img src="images/brand/shot-config.png" alt="配置中心" width="100%">
-  <p><sub>配置中心</sub></p>
-</div>
-</td>
-<td width="25%" valign="top">
-<div align="center">
-  <img src="images/brand/hero-cover.png" alt="品牌主视觉" width="100%">
-  <p><sub>品牌视觉</sub></p>
-</div>
-</td>
-</tr>
-</table>
 
 ---
 
@@ -324,7 +327,7 @@ backend/
 └── app.py          # 应用入口
 ```
 
-离线 Skill 评估数据与线上 Skill 文件分离：
+线上 Skill 与离线评估数据物理隔离（详见 [Skill 离线进化](#skill-离线进化)）：
 
 ```text
 backend/data/

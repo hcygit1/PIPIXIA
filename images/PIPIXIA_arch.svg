@@ -1,85 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="PIPIXIA system architecture"><defs>
-<linearGradient id="ppx-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-  <stop offset="0%" stop-color="#FF7EB6"/><stop offset="55%" stop-color="#C86BFA"/><stop offset="100%" stop-color="#8B5CF6"/>
-</linearGradient>
-<linearGradient id="ppx-line" x1="0%" y1="0%" x2="100%" y2="0%">
-  <stop offset="0%" stop-color="#FF7EB6"/><stop offset="100%" stop-color="#8B5CF6"/>
-</linearGradient>
-<radialGradient id="ppx-glow1" cx="18%" cy="12%" r="60%">
-  <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.16"/><stop offset="100%" stop-color="#0B0714" stop-opacity="0"/>
-</radialGradient>
-<radialGradient id="ppx-glow2" cx="85%" cy="88%" r="60%">
-  <stop offset="0%" stop-color="#FF7EB6" stop-opacity="0.10"/><stop offset="100%" stop-color="#0B0714" stop-opacity="0"/>
-</radialGradient>
-<filter id="ppx-soft" x="-30%" y="-30%" width="160%" height="160%">
-  <feGaussianBlur stdDeviation="10"/>
-</filter>
-<marker id="arr" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
-  <path d="M0 0L9 4.5L0 9z" fill="#D97BF5"/>
-</marker>
-<marker id="arr2" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
-  <path d="M0 0L9 4.5L0 9z" fill="#A78BFA"/>
-</marker>
-</defs><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 990" font-family="-apple-system,PingFang SC,sans-serif"><style>
 text{font-family:-apple-system,'PingFang SC','Helvetica Neue',Arial,sans-serif}
 .t{font-size:30px;font-weight:700;fill:#F4F0FD}
 .s{font-size:15px;fill:#A99BC9}
 .h{font-size:17px;font-weight:700;fill:#F4F0FD}
-.b{font-size:13px;fill:#C8BAE6}
-.lane{fill:rgba(255,255,255,0.025);stroke:rgba(255,255,255,0.09);stroke-width:1.2;rx:14}
-.laneT{font-size:15px;font-weight:700;fill:#B9A8DE;letter-spacing:1px}
+.h2{font-size:15px;font-weight:700;fill:#F4F0FD}
+.b{font-size:12.5px;fill:#C8BAE6}
+.bb{font-size:12px;fill:#A99BC9}
+.lane{fill:rgba(255,255,255,0.025);stroke:rgba(255,255,255,0.09);stroke-width:1.2}
+.laneT{font-size:14px;font-weight:700;fill:#B9A8DE;letter-spacing:1.5px}
 .box{fill:rgba(255,255,255,0.055);stroke:rgba(255,255,255,0.16);stroke-width:1.3}
-.boxg{fill:rgba(255,126,182,0.10);stroke:url(#ppx-line);stroke-width:1.6}
-.dec{fill:rgba(200,107,250,0.12);stroke:url(#ppx-line);stroke-width:1.6}
+.boxg{fill:rgba(255,126,182,0.10);stroke:rgba(216,111,214,0.65);stroke-width:1.6}
+.dec{fill:rgba(200,107,250,0.12);stroke:rgba(216,111,214,0.65);stroke-width:1.6}
 .rej{fill:rgba(248,113,113,0.10);stroke:rgba(248,113,113,0.55);stroke-width:1.4}
 .ok{fill:rgba(52,211,153,0.10);stroke:rgba(52,211,153,0.55);stroke-width:1.4}
 .warn{fill:rgba(251,191,36,0.10);stroke:rgba(251,191,36,0.55);stroke-width:1.4}
-.edge{stroke:rgba(200,107,250,0.75);stroke-width:2;fill:none;marker-end:url(#arr)}
-.dash{stroke:rgba(168,139,250,0.55);stroke-width:1.8;stroke-dasharray:7 6;fill:none;marker-end:url(#arr2)}
 .note{fill:rgba(255,126,182,0.06);stroke:rgba(255,126,182,0.30);stroke-width:1.2}
-</style><rect width="1200" height="760" fill="#0B0714"/><rect width="1200" height="760" fill="url(#ppx-glow1)"/><rect width="1200" height="760" fill="url(#ppx-glow2)"/><text x="600.0" y="44" text-anchor="middle" class="t">PIPIXIA 系统架构</text><text x="600.0" y="71" text-anchor="middle" class="s">本地优先的 Agent 运行时 · 持久记忆 · 工具与评估</text>
-<rect x="40" y="110" width="1120" height="150" rx="14" class="lane"/>
-<text x="62" y="140" class="laneT">交互层 · INTERACTION</text>
-<rect x="70" y="162" width="190" height="70" rx="12" class="boxg"/>
-<text x="165.0" y="192" text-anchor="middle" class="h">Web UI</text>
-<text x="165.0" y="216" text-anchor="middle" class="b">Next.js / React / SSE</text>
-<rect x="330" y="162" width="190" height="70" rx="12" class="boxg"/>
-<text x="425.0" y="192" text-anchor="middle" class="h">FastAPI</text>
-<text x="425.0" y="216" text-anchor="middle" class="b">REST 路由 / 会话</text>
-<rect x="590" y="162" width="220" height="70" rx="12" class="boxg"/>
-<text x="700.0" y="192" text-anchor="middle" class="h">Agent Runtime</text>
-<text x="700.0" y="216" text-anchor="middle" class="b">LangGraph ReAct / 上下文</text>
-<rect x="880" y="162" width="240" height="70" rx="12" class="boxg"/>
-<text x="1000.0" y="192" text-anchor="middle" class="h">LLM Gateway</text>
-<text x="1000.0" y="216" text-anchor="middle" class="b">模型选择 / failover / 重试</text>
-<path d="M260 197H318M550 197H578M810 197H868" class="edge"/>
-<rect x="40" y="300" width="1120" height="170" rx="14" class="lane"/>
-<text x="62" y="330" class="laneT">运行时服务 · RUNTIME SERVICES</text>
-<rect x="70" y="362" width="220" height="78" rx="12" class="box"/>
-<text x="180.0" y="394" text-anchor="middle" class="h">工具 + 沙箱</text>
-<text x="180.0" y="418" text-anchor="middle" class="b">fs / exec / web / 审批</text>
-<rect x="335" y="362" width="220" height="78" rx="12" class="box"/>
-<text x="445.0" y="394" text-anchor="middle" class="h">记忆系统</text>
-<text x="445.0" y="418" text-anchor="middle" class="b">Task-first 召回 / 技能</text>
-<rect x="600" y="362" width="220" height="78" rx="12" class="box"/>
-<text x="710.0" y="394" text-anchor="middle" class="h">子 Agent</text>
-<text x="710.0" y="418" text-anchor="middle" class="b">运行 / 投递 / 恢复</text>
-<rect x="865" y="362" width="255" height="78" rx="12" class="box"/>
-<text x="992.5" y="394" text-anchor="middle" class="h">调度 + 事件</text>
-<text x="992.5" y="418" text-anchor="middle" class="b">heartbeat / cron / 审计</text>
-<path d="M700 232V262H180V354M700 262H445V354M700 262V354M700 262H992V354" class="edge"/>
-<rect x="40" y="510" width="1120" height="170" rx="14" class="lane"/>
-<text x="62" y="540" class="laneT">持久化与评估 · PERSISTENCE and EVALUATION</text>
-<rect x="90" y="572" width="245" height="78" rx="12" class="box"/>
-<text x="212.5" y="604" text-anchor="middle" class="h">SQLite</text>
-<text x="212.5" y="628" text-anchor="middle" class="b">FTS5 / sqlite-vec / tasks</text>
-<rect x="385" y="572" width="245" height="78" rx="12" class="box"/>
-<text x="507.5" y="604" text-anchor="middle" class="h">本地工作区</text>
-<text x="507.5" y="628" text-anchor="middle" class="b">sessions / 工具结果 / skills</text>
-<rect x="680" y="572" width="245" height="78" rx="12" class="box"/>
-<text x="802.5" y="604" text-anchor="middle" class="h">离线评估</text>
-<text x="802.5" y="628" text-anchor="middle" class="b">SkillLearnBench / LoCoMo</text>
-<rect x="975" y="572" width="150" height="78" rx="12" class="box"/>
-<text x="1050.0" y="604" text-anchor="middle" class="h">报告</text>
-<text x="1050.0" y="628" text-anchor="middle" class="b">门禁 / 发布</text>
-<path d="M445 448V480H212V564M445 480H507V564M445 480H802V564M802 650H968" class="edge"/></svg>
+.edge{stroke:#D97BF5;stroke-width:2;fill:none;marker-end:url(#arr)}
+.edgew{stroke:#FBBF24;stroke-width:2;fill:none;marker-end:url(#arrw)}
+.edgeo{stroke:#34D399;stroke-width:2;fill:none;marker-end:url(#arrok)}
+.dash{stroke:#A78BFA;stroke-width:1.8;stroke-dasharray:7 6;fill:none;marker-end:url(#arr2)}
+.lbl{font-size:11.5px;fill:#E4D7FF;font-weight:600}
+.lblbg{fill:#0B0714;opacity:0.85}
+</style><defs>
+<linearGradient id="ppx-glow1" x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.14"/><stop offset="100%" stop-color="#0B0714" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="ppx-glow2" cx="85%" cy="90%" r="55%">
+  <stop offset="0%" stop-color="#FF7EB6" stop-opacity="0.09"/><stop offset="100%" stop-color="#0B0714" stop-opacity="0"/>
+</radialGradient>
+<marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto">
+  <path d="M0 0L9 4.5L0 9z" fill="#D97BF5"/>
+</marker>
+<marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto">
+  <path d="M0 0L9 4.5L0 9z" fill="#A78BFA"/>
+</marker>
+<marker id="arrw" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto">
+  <path d="M0 0L9 4.5L0 9z" fill="#FBBF24"/>
+</marker>
+<marker id="arrok" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto">
+  <path d="M0 0L9 4.5L0 9z" fill="#34D399"/>
+</marker>
+</defs><rect width="1240" height="990" fill="#0B0714"/><rect width="1240" height="990" fill="url(#ppx-glow1)"/><rect width="1240" height="990" fill="url(#ppx-glow2)"/><text class="t" x="620.0" y="46" text-anchor="middle">PIPIXIA 系统架构</text><text class="s" x="620.0" y="72" text-anchor="middle">基于真实调用链绘制 · 每条连线即一次真实的数据流向</text><rect class="lane" x="60" y="100" width="1120" height="116" rx="14"/><text class="laneT" x="78" y="126">接入层 · INTERFACE</text><rect class="box" x="100" y="136" width="240" height="56" rx="10"/><text class="h" x="220.0" y="156.5" text-anchor="middle">Next.js Web UI</text><text class="b" x="220.0" y="173.5" text-anchor="middle">React · TypeScript · SSE 订阅</text><rect class="box" x="560" y="136" width="280" height="56" rx="10"/><text class="h" x="700.0" y="156.5" text-anchor="middle">FastAPI api/*</text><text class="b" x="700.0" y="173.5" text-anchor="middle">chat / sessions / approvals / mem / cron</text><polyline class="edge" points="340,150 560,150"/><rect class="lblbg" x="386.1" y="132" width="127.8" height="16" rx="3"/><text class="lbl" x="450" y="145" text-anchor="middle">REST submit / abort</text><polyline class="edge" points="560,176 340,176"/><rect class="lblbg" x="367.5" y="158" width="165.0" height="16" rx="3"/><text class="lbl" x="450" y="171" text-anchor="middle">SSE 事件流 /chat/turn/stream</text><rect class="lane" x="60" y="240" width="1120" height="168" rx="14"/><text class="laneT" x="78" y="266">调度层 · SCHEDULING</text><rect class="box" x="100" y="272" width="250" height="64" rx="10"/><text class="h" x="225.0" y="296.5" text-anchor="middle">UserTurnService</text><text class="b" x="225.0" y="313.5" text-anchor="middle">turns/ · turn 状态机（可观测侧）</text><rect class="box" x="560" y="264" width="300" height="84" rx="10"/><text class="h" x="710.0" y="290.0" text-anchor="middle">SessionDispatcher</text><text class="b" x="710.0" y="307.0" text-anchor="middle">sessions/ · 每会话单协程串行消费</text><text class="b" x="710.0" y="323.0" text-anchor="middle">优先级 + aging · 单活跃 turn</text><rect class="box" x="940" y="264" width="220" height="56" rx="10"/><text class="h" x="1050.0" y="284.5" text-anchor="middle">CronScheduler</text><text class="b" x="1050.0" y="301.5" text-anchor="middle">scheduler/ · 定时任务到期</text><rect class="box" x="940" y="340" width="220" height="56" rx="10"/><text class="h" x="1050.0" y="360.5" text-anchor="middle">Subagent 投递</text><text class="b" x="1050.0" y="377.5" text-anchor="middle">announce 系统工作项</text><polyline class="edge" points="700,192 700,222 320,222 320,272"/><rect class="lblbg" x="430.2" y="205" width="59.6" height="16" rx="3"/><text class="lbl" x="460" y="218" text-anchor="middle">submit()</text><polyline class="edge" points="350,296 560,296"/><rect class="lblbg" x="394.2" y="278" width="121.60000000000001" height="16" rx="3"/><text class="lbl" x="455" y="291" text-anchor="middle">SessionWorkItem 入队</text><polyline class="edge" points="940,284 860,284"/><rect class="lblbg" x="870.2" y="266" width="59.6" height="16" rx="3"/><text class="lbl" x="900" y="279" text-anchor="middle">cron 工作项</text><polyline class="edge" points="940,368 860,368"/><rect class="lblbg" x="857.8" y="350" width="84.4" height="16" rx="3"/><text class="lbl" x="900" y="363" text-anchor="middle">announce 工作项</text><polyline class="dash" points="460,500 420,500 420,304 350,304"/><rect class="lblbg" x="365.4" y="404" width="109.2" height="16" rx="3"/><text class="lbl" x="420" y="417" text-anchor="middle">Events 事件流 → SSE</text><polyline class="edge" points="710,348 710,404 600,404 600,470"/><rect class="lblbg" x="637.6" y="387" width="34.8" height="16" rx="3"/><text class="lbl" x="655" y="400" text-anchor="middle">串行执行</text><rect class="lane" x="60" y="432" width="1120" height="268" rx="14"/><text class="laneT" x="78" y="458">执行层 · EXECUTION</text><rect class="box" x="100" y="470" width="260" height="96" rx="10"/><text class="h" x="230.0" y="502.0" text-anchor="middle">PromptBuilder</text><text class="b" x="230.0" y="519.0" text-anchor="middle">runtime/ · 系统提示词组装</text><text class="b" x="230.0" y="535.0" text-anchor="middle">identity · workspace · 会话摘要</text><rect class="box" x="460" y="470" width="280" height="96" rx="10"/><text class="h" x="600.0" y="502.0" text-anchor="middle">TurnExecutor</text><text class="b" x="600.0" y="519.0" text-anchor="middle">runtime/ · LangGraph create_react_agent</text><text class="b" x="600.0" y="535.0" text-anchor="middle">ReAct 循环 · 事件经 Events 工厂</text><rect class="box" x="840" y="470" width="240" height="96" rx="10"/><text class="h" x="960.0" y="502.0" text-anchor="middle">LLM 网关</text><text class="b" x="960.0" y="519.0" text-anchor="middle">llm/ · 模型选择</text><text class="b" x="960.0" y="535.0" text-anchor="middle">failover · 重试</text><rect class="box" x="100" y="600" width="260" height="64" rx="10"/><text class="h" x="230.0" y="616.0" text-anchor="middle">MemRecall</text><text class="b" x="230.0" y="633.0" text-anchor="middle">mem/ · Task-first 瀑布召回</text><text class="b" x="230.0" y="649.0" text-anchor="middle">RRF · recency · 预算裁剪</text><rect class="box" x="460" y="600" width="200" height="64" rx="10"/><text class="h" x="560.0" y="616.0" text-anchor="middle">tools/*</text><text class="b" x="560.0" y="633.0" text-anchor="middle">file · exec · web</text><text class="b" x="560.0" y="649.0" text-anchor="middle">memory · agent</text><rect class="box" x="720" y="600" width="200" height="64" rx="10"/><text class="h" x="820.0" y="616.0" text-anchor="middle">sandbox 审批门</text><text class="b" x="820.0" y="633.0" text-anchor="middle">fs/exec 策略</text><text class="b" x="820.0" y="649.0" text-anchor="middle">审批 · loop 检测 · undo</text><polyline class="edge" points="360,518 460,518"/><rect class="lblbg" x="389.5" y="500" width="41.0" height="16" rx="3"/><text class="lbl" x="410" y="513" text-anchor="middle">系统提示词</text><polyline class="edge" points="740,518 840,518"/><rect class="lblbg" x="772.6" y="500" width="34.8" height="16" rx="3"/><text class="lbl" x="790" y="513" text-anchor="middle">模型调用</text><polyline class="edge" points="600,566 600,600"/><rect class="lblbg" x="582.6" y="574" width="34.8" height="16" rx="3"/><text class="lbl" x="600" y="587" text-anchor="middle">工具调用</text><polyline class="edge" points="660,632 720,632"/><rect class="lblbg" x="672.6" y="614" width="34.8" height="16" rx="3"/><text class="lbl" x="690" y="627" text-anchor="middle">危险操作</text><polyline class="edge" points="230,600 230,566"/><rect class="lblbg" x="203.3" y="572" width="53.4" height="16" rx="3"/><text class="lbl" x="230" y="585" text-anchor="middle">预算内证据注入</text><rect class="lane" x="60" y="724" width="1120" height="148" rx="14"/><text class="laneT" x="78" y="750">记忆与持久化 · PERSISTENCE</text><rect class="box" x="100" y="760" width="240" height="80" rx="10"/><text class="h" x="220.0" y="784.0" text-anchor="middle">MemWorker</text><text class="b" x="220.0" y="801.0" text-anchor="middle">mem/ · 增量入队（异步）</text><text class="b" x="220.0" y="817.0" text-anchor="middle">哈希+ANN 去重 · LLM 摘要 · 嵌入</text><rect class="box" x="390" y="760" width="260" height="80" rx="10"/><text class="h" x="520.0" y="784.0" text-anchor="middle">SQLite 单文件</text><text class="b" x="520.0" y="801.0" text-anchor="middle">FTS5 全文 + sqlite-vec 向量</text><text class="b" x="520.0" y="817.0" text-anchor="middle">sessions · chunks · 审计日志</text><rect class="box" x="700" y="760" width="240" height="80" rx="10"/><text class="h" x="820.0" y="784.0" text-anchor="middle">本地工作区</text><text class="b" x="820.0" y="801.0" text-anchor="middle">data/skills active · 工具结果</text><text class="b" x="820.0" y="817.0" text-anchor="middle">skills_scanner 只读 + watcher 热加载</text><rect class="box" x="990" y="760" width="190" height="80" rx="10"/><text class="h" x="1085.0" y="784.0" text-anchor="middle">可观测性</text><text class="b" x="1085.0" y="801.0" text-anchor="middle">audit_log · run_tracker</text><text class="b" x="1085.0" y="817.0" text-anchor="middle">Langfuse（可选）</text><polyline class="edge" points="460,545 445,545 445,676 280,676 280,760"/><rect class="lblbg" x="336.4" y="658" width="47.2" height="16" rx="3"/><text class="lbl" x="360" y="671" text-anchor="middle">轮次增量入库</text><polyline class="edge" points="340,800 390,800"/><rect class="lblbg" x="353.8" y="782" width="22.4" height="16" rx="3"/><text class="lbl" x="365" y="795" text-anchor="middle">写入</text><polyline class="edge" points="390,810 370,810 370,700 300,700 300,664"/><rect class="lblbg" x="323.8" y="682" width="22.4" height="16" rx="3"/><text class="lbl" x="335" y="695" text-anchor="middle">检索</text><polyline class="dash" points="820,760 820,730 70,730 70,518 100,518"/><rect class="lblbg" x="344.4" y="712" width="171.20000000000002" height="16" rx="3"/><text class="lbl" x="430" y="725" text-anchor="middle">SKILLS_SNAPSHOT（只读 active）</text><polyline class="dash" points="700,566 700,704 1085,704 1085,760"/><rect class="lblbg" x="873.3" y="686" width="53.4" height="16" rx="3"/><text class="lbl" x="900" y="699" text-anchor="middle">审计 · 追踪</text><rect class="lane" x="60" y="896" width="1120" height="70" rx="10"/><text class="b" x="620.0" y="935.0" text-anchor="middle"></text><polyline class="edge" points="100,937 190,937"/><text class="b" x="200" y="941">同步调用 / 数据写入</text><polyline class="dash" points="400,937 490,937"/><text class="b" x="500" y="941">异步 / 后台 / 只读</text><text class="bb" x="700" y="941">所有连线均对应代码中的真实调用路径，箭头 = 数据流向</text><text class="bb" x="100" y="965">入口 api/chat.py：/chat/submit 入队 → SessionDispatcher 串行消费 → TurnExecutor（LangGraph ReAct）→ 工具经沙箱审批执行 → 事件经 SSE 回传 → MemWorker 异步入库</text></svg>

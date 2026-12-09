@@ -1,72 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="700" viewBox="0 0 1220 700" role="img" aria-label="PIPIXIA sub-agent collaboration"><defs>
-<linearGradient id="ppx-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-  <stop offset="0%" stop-color="#FF7EB6"/><stop offset="55%" stop-color="#C86BFA"/><stop offset="100%" stop-color="#8B5CF6"/>
-</linearGradient>
-<linearGradient id="ppx-line" x1="0%" y1="0%" x2="100%" y2="0%">
-  <stop offset="0%" stop-color="#FF7EB6"/><stop offset="100%" stop-color="#8B5CF6"/>
-</linearGradient>
-<radialGradient id="ppx-glow1" cx="18%" cy="12%" r="60%">
-  <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.16"/><stop offset="100%" stop-color="#0B0714" stop-opacity="0"/>
-</radialGradient>
-<radialGradient id="ppx-glow2" cx="85%" cy="88%" r="60%">
-  <stop offset="0%" stop-color="#FF7EB6" stop-opacity="0.10"/><stop offset="100%" stop-color="#0B0714" stop-opacity="0"/>
-</radialGradient>
-<filter id="ppx-soft" x="-30%" y="-30%" width="160%" height="160%">
-  <feGaussianBlur stdDeviation="10"/>
-</filter>
-<marker id="arr" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
-  <path d="M0 0L9 4.5L0 9z" fill="#D97BF5"/>
-</marker>
-<marker id="arr2" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
-  <path d="M0 0L9 4.5L0 9z" fill="#A78BFA"/>
-</marker>
-</defs><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 800" font-family="-apple-system,PingFang SC,sans-serif"><style>
 text{font-family:-apple-system,'PingFang SC','Helvetica Neue',Arial,sans-serif}
 .t{font-size:30px;font-weight:700;fill:#F4F0FD}
 .s{font-size:15px;fill:#A99BC9}
 .h{font-size:17px;font-weight:700;fill:#F4F0FD}
-.b{font-size:13px;fill:#C8BAE6}
-.lane{fill:rgba(255,255,255,0.025);stroke:rgba(255,255,255,0.09);stroke-width:1.2;rx:14}
-.laneT{font-size:15px;font-weight:700;fill:#B9A8DE;letter-spacing:1px}
+.h2{font-size:15px;font-weight:700;fill:#F4F0FD}
+.b{font-size:12.5px;fill:#C8BAE6}
+.bb{font-size:12px;fill:#A99BC9}
+.lane{fill:rgba(255,255,255,0.025);stroke:rgba(255,255,255,0.09);stroke-width:1.2}
+.laneT{font-size:14px;font-weight:700;fill:#B9A8DE;letter-spacing:1.5px}
 .box{fill:rgba(255,255,255,0.055);stroke:rgba(255,255,255,0.16);stroke-width:1.3}
-.boxg{fill:rgba(255,126,182,0.10);stroke:url(#ppx-line);stroke-width:1.6}
-.dec{fill:rgba(200,107,250,0.12);stroke:url(#ppx-line);stroke-width:1.6}
+.boxg{fill:rgba(255,126,182,0.10);stroke:rgba(216,111,214,0.65);stroke-width:1.6}
+.dec{fill:rgba(200,107,250,0.12);stroke:rgba(216,111,214,0.65);stroke-width:1.6}
 .rej{fill:rgba(248,113,113,0.10);stroke:rgba(248,113,113,0.55);stroke-width:1.4}
 .ok{fill:rgba(52,211,153,0.10);stroke:rgba(52,211,153,0.55);stroke-width:1.4}
 .warn{fill:rgba(251,191,36,0.10);stroke:rgba(251,191,36,0.55);stroke-width:1.4}
-.edge{stroke:rgba(200,107,250,0.75);stroke-width:2;fill:none;marker-end:url(#arr)}
-.dash{stroke:rgba(168,139,250,0.55);stroke-width:1.8;stroke-dasharray:7 6;fill:none;marker-end:url(#arr2)}
 .note{fill:rgba(255,126,182,0.06);stroke:rgba(255,126,182,0.30);stroke-width:1.2}
-</style><rect width="1220" height="700" fill="#0B0714"/><rect width="1220" height="700" fill="url(#ppx-glow1)"/><rect width="1220" height="700" fill="url(#ppx-glow2)"/><text x="610.0" y="44" text-anchor="middle" class="t">子 Agent 协作</text><text x="610.0" y="71" text-anchor="middle" class="s">独立子会话 · 持久化状态 · 显式结果投递</text>
-<rect x="40" y="110" width="1140" height="150" rx="14" class="lane"/>
-<text x="62" y="140" class="laneT">派发与执行 · DISPATCH</text>
-<rect x="75" y="162" width="220" height="70" rx="12" class="boxg"/>
-<text x="185.0" y="192" text-anchor="middle" class="h">主 Agent</text>
-<text x="185.0" y="215" text-anchor="middle" class="b">规划 + sessions_spawn</text>
-<rect x="370" y="162" width="220" height="70" rx="12" class="boxg"/>
-<text x="480.0" y="192" text-anchor="middle" class="h">Run 注册表</text>
-<text x="480.0" y="215" text-anchor="middle" class="b">run_id / parent / child</text>
-<rect x="665" y="162" width="220" height="70" rx="12" class="boxg"/>
-<text x="775.0" y="192" text-anchor="middle" class="h">子会话</text>
-<text x="775.0" y="215" text-anchor="middle" class="b">隔离历史 + 工具集</text>
-<rect x="960" y="162" width="190" height="70" rx="12" class="boxg"/>
-<text x="1055.0" y="192" text-anchor="middle" class="h">事件总线 / UI</text>
-<text x="1055.0" y="215" text-anchor="middle" class="b">进度 / 终态</text>
-<path d="M295 197H362M590 197H657M885 197H952" class="edge"/>
-<rect x="40" y="310" width="1140" height="170" rx="14" class="lane"/>
-<text x="62" y="340" class="laneT">独立状态机 · STATE MACHINES</text>
-<rect x="90" y="368" width="285" height="76" rx="12" class="box"/>
-<text x="232.5" y="400" text-anchor="middle" class="h">运行生命周期</text>
-<text x="232.5" y="424" text-anchor="middle" class="b">running → succeeded / failed / timed_out</text>
-<rect x="468" y="368" width="285" height="76" rx="12" class="box"/>
-<text x="610.5" y="400" text-anchor="middle" class="h">投递生命周期</text>
-<text x="610.5" y="424" text-anchor="middle" class="b">pending → queued → delivered</text>
-<rect x="846" y="368" width="285" height="76" rx="12" class="box"/>
-<text x="988.5" y="400" text-anchor="middle" class="h">恢复生命周期</text>
-<text x="988.5" y="424" text-anchor="middle" class="b">resume → reconcile → archive</text>
-<path d="M480 232V285H232V360M775 232V285H610V360M775 232V285H988V360" class="edge"/>
-<path d="M375 406H460M753 406H838" class="dash"/>
-<rect x="215" y="545" width="790" height="72" rx="14" class="note"/>
-<text x="610" y="577" text-anchor="middle" class="h">安全不变量</text>
-<text x="610" y="601" text-anchor="middle" class="b">子 Agent 完成与结果投递是两个独立的持久化状态。</text>
-<path d="M232 444V500H410V537M610 444V537M988 444V500H810V537" class="dash"/></svg>
+.edge{stroke:#D97BF5;stroke-width:2;fill:none;marker-end:url(#arr)}
+.edgew{stroke:#FBBF24;stroke-width:2;fill:none;marker-end:url(#arrw)}
+.edgeo{stroke:#34D399;stroke-width:2;fill:none;marker-end:url(#arrok)}
+.dash{stroke:#A78BFA;stroke-width:1.8;stroke-dasharray:7 6;fill:none;marker-end:url(#arr2)}
+.lbl{font-size:11.5px;fill:#E4D7FF;font-weight:600}
+.lblbg{fill:#0B0714;opacity:0.85}
+</style><defs>
+<linearGradient id="ppx-glow1" x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.14"/><stop offset="100%" stop-color="#0B0714" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="ppx-glow2" cx="85%" cy="90%" r="55%">
+  <stop offset="0%" stop-color="#FF7EB6" stop-opacity="0.09"/><stop offset="100%" stop-color="#0B0714" stop-opacity="0"/>
+</radialGradient>
+<marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto">
+  <path d="M0 0L9 4.5L0 9z" fill="#D97BF5"/>
+</marker>
+<marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto">
+  <path d="M0 0L9 4.5L0 9z" fill="#A78BFA"/>
+</marker>
+<marker id="arrw" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto">
+  <path d="M0 0L9 4.5L0 9z" fill="#FBBF24"/>
+</marker>
+<marker id="arrok" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto">
+  <path d="M0 0L9 4.5L0 9z" fill="#34D399"/>
+</marker>
+</defs><rect width="1240" height="800" fill="#0B0714"/><rect width="1240" height="800" fill="url(#ppx-glow1)"/><rect width="1240" height="800" fill="url(#ppx-glow2)"/><text class="t" x="620.0" y="46" text-anchor="middle">子 Agent 协作</text><text class="s" x="620.0" y="72" text-anchor="middle">subagents/ · 独立会话 + 显式状态机 + 结果投递</text><rect class="lane" x="60" y="100" width="1120" height="160" rx="14"/><text class="laneT" x="78" y="126">派发与执行 · DISPATCH</text><rect class="box" x="80" y="150" width="220" height="90" rx="10"/><text class="h" x="190.0" y="179.0" text-anchor="middle">主 Agent</text><text class="b" x="190.0" y="196.0" text-anchor="middle">规划任务</text><text class="b" x="190.0" y="212.0" text-anchor="middle">调用 sessions_spawn 工具</text><rect class="box" x="340" y="150" width="240" height="90" rx="10"/><text class="h" x="460.0" y="179.0" text-anchor="middle">SubagentService</text><text class="b" x="460.0" y="196.0" text-anchor="middle">注册 run · run_id / parent</text><text class="b" x="460.0" y="212.0" text-anchor="middle">subagents/</text><rect class="box" x="620" y="150" width="240" height="90" rx="10"/><text class="h" x="740.0" y="179.0" text-anchor="middle">子会话执行</text><text class="b" x="740.0" y="196.0" text-anchor="middle">独立会话 + 工具集</text><text class="b" x="740.0" y="212.0" text-anchor="middle">同一套 Dispatcher / Executor</text><rect class="box" x="900" y="150" width="240" height="90" rx="10"/><text class="h" x="1020.0" y="179.0" text-anchor="middle">事件总线</text><text class="b" x="1020.0" y="196.0" text-anchor="middle">进度与终态事件</text><text class="b" x="1020.0" y="212.0" text-anchor="middle">Events 工厂 → UI</text><polyline class="edge" points="300,195 340,195"/><rect class="lblbg" x="299.5" y="177" width="41.0" height="16" rx="3"/><text class="lbl" x="320" y="190" text-anchor="middle">spawn</text><polyline class="edge" points="580,195 620,195"/><rect class="lblbg" x="582.6" y="177" width="34.8" height="16" rx="3"/><text class="lbl" x="600" y="190" text-anchor="middle">创建运行</text><polyline class="edge" points="860,195 900,195"/><rect class="lblbg" x="868.8" y="177" width="22.4" height="16" rx="3"/><text class="lbl" x="880" y="190" text-anchor="middle">上报</text><rect class="lane" x="60" y="290" width="1120" height="220" rx="14"/><text class="laneT" x="78" y="316">显式状态机 · STATE MACHINES</text><rect class="box" x="80" y="340" width="320" height="130" rx="10"/><text class="h" x="240.0" y="380.5" text-anchor="middle">运行状态机</text><text class="b" x="240.0" y="397.5" text-anchor="middle">running → succeeded / failed</text><text class="b" x="240.0" y="413.5" text-anchor="middle">timed_out / cancelled → archived</text><text class="b" x="240.0" y="429.5" text-anchor="middle">非法转换直接报错</text><rect class="box" x="460" y="340" width="340" height="130" rx="10"/><text class="h" x="630.0" y="380.5" text-anchor="middle">结果投递状态机</text><text class="b" x="630.0" y="397.5" text-anchor="middle">pending → queued → delivering</text><text class="b" x="630.0" y="413.5" text-anchor="middle">→ delivered</text><text class="b" x="630.0" y="429.5" text-anchor="middle">超时重试 · 失败降级写入</text><rect class="box" x="860" y="340" width="280" height="130" rx="10"/><text class="h" x="1000.0" y="389.0" text-anchor="middle">崩溃恢复</text><text class="b" x="1000.0" y="406.0" text-anchor="middle">resume_subagent_runs</text><text class="b" x="1000.0" y="422.0" text-anchor="middle">启动时恢复未完成 run</text><polyline class="edge" points="660,240 660,326 240,326 240,340"/><rect class="lblbg" x="432.6" y="308" width="34.8" height="16" rx="3"/><text class="lbl" x="450" y="321" text-anchor="middle">状态流转</text><polyline class="edge" points="780,240 780,330 630,330 630,340"/><rect class="lblbg" x="687.6" y="312" width="34.8" height="16" rx="3"/><text class="lbl" x="705" y="325" text-anchor="middle">结果投递</text><polyline class="dash" points="1000,340 1000,268 740,268 740,240"/><rect class="lblbg" x="852.6" y="250" width="34.8" height="16" rx="3"/><text class="lbl" x="870" y="263" text-anchor="middle">启动恢复</text><rect class="lane" x="60" y="540" width="1120" height="170" rx="14"/><text class="laneT" x="78" y="566">结果回投 · DELIVER BACK</text><rect class="box" x="150" y="590" width="280" height="90" rx="10"/><text class="h" x="290.0" y="619.0" text-anchor="middle">announce 工作项</text><text class="b" x="290.0" y="636.0" text-anchor="middle">投递成功后写入主会话</text><text class="b" x="290.0" y="652.0" text-anchor="middle">系统工作项队列</text><rect class="box" x="560" y="590" width="280" height="90" rx="10"/><text class="h" x="700.0" y="619.0" text-anchor="middle">主会话 Dispatcher</text><text class="b" x="700.0" y="636.0" text-anchor="middle">sessions/ 统一队列</text><text class="b" x="700.0" y="652.0" text-anchor="middle">优先级 + aging</text><rect class="box" x="920" y="590" width="220" height="90" rx="10"/><text class="h" x="1030.0" y="627.5" text-anchor="middle">主 Agent 消费</text><text class="b" x="1030.0" y="644.5" text-anchor="middle">结果进入主对话上下文</text><polyline class="edge" points="630,470 630,530 290,530 290,590"/><rect class="lblbg" x="427.1" y="512" width="65.80000000000001" height="16" rx="3"/><text class="lbl" x="460" y="525" text-anchor="middle">delivered</text><polyline class="edge" points="430,635 560,635"/><rect class="lblbg" x="483.8" y="617" width="22.4" height="16" rx="3"/><text class="lbl" x="495" y="630" text-anchor="middle">入队</text><polyline class="edge" points="840,635 920,635"/><rect class="lblbg" x="868.8" y="617" width="22.4" height="16" rx="3"/><text class="lbl" x="880" y="630" text-anchor="middle">消费</text><rect class="note" x="150" y="740" width="990" height="40" rx="10"/><text class="b" x="645.0" y="764.0" text-anchor="middle">运行生命周期与结果投递是两个独立持久化的状态机：子 Agent 先跑完，再由投递机制异步回传。</text></svg>
